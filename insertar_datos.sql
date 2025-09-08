@@ -27,168 +27,152 @@ INSERT IGNORE INTO categorias (nombre_categoria) VALUES
     ('Consolas');
 
 -- Inserción de datos en la tabla productos
-INSERT IGNORE INTO productos (nombre_producto, precio, id_marca, id_categoria) VALUES
-	('Ryzen 5 5600X', 400000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='AMD'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Procesadores')),
-	('GeForce RTX 3060', 900000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='NVIDIA'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Placas de video')),
-	('Corsair Vengeance 16GB', 80000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Kingston'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Memorias RAM')),
-	('ASUS TUF Gaming B550', 300000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='ASUS'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Motherboards')),
-	('Corsair RM750x', 250000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Corsair'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Fuentes')),
-	('NZXT H510', 150000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='NZXT'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Gabinetes')),
-	('Samsung 970 EVO Plus 1TB SSD', 120000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Samsung'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Almacenamiento')),
-	('Mouse Logitech MX Master 3', 85000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Logitech'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Perifericos')),
-	('PlayStation 5', 20000000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Sony'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Consolas'));
-
--- Inserción de datos en la tabla consolas
-INSERT IGNORE INTO consolas (nombre_consola, precio_consola, id_marca, id_categoria) VALUES
-	('PlayStation 5', 20000000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Sony'),(SELECT id_categoria FROM categorias WHERE nombre_categoria = 'Consolas')),
-	('Xbox Series X', 18000000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Microsoft'),(SELECT id_categoria FROM categorias WHERE nombre_categoria = 'Consolas')),
-	('Nintendo Switch', 15000000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Nintendo'),(SELECT id_categoria FROM categorias WHERE nombre_categoria = 'Consolas'));
-
--- Inserción de datos en la tabla perifericos
-INSERT IGNORE INTO perifericos (nombre_periferico, precio_periferico, id_marca, id_categoria) VALUES
-	('Logitech MX Master 3', 85000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Logitech'), (SELECT id_categoria FROM categorias WHERE nombre_categoria = 'Perifericos')),
-	('Corsair K70 Keyboard', 120000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Corsair'), (SELECT id_categoria FROM categorias WHERE nombre_categoria = 'Perifericos'));
-
+INSERT IGNORE INTO productos (nombre_producto, descripcion, precio, id_marca, id_categoria, stock) VALUES
+    ('Ryzen 5 5600X', 'Procesador AMD de 6 núcleos y 12 hilos, ideal para gaming y productividad', 400000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='AMD'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Procesadores'), 10),
+    ('GeForce RTX 3060', 'Tarjeta gráfica NVIDIA para gaming en 1080p y 1440p con Ray Tracing', 900000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='NVIDIA'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Placas de video'), 10),
+    ('Corsair Vengeance 16GB', 'Memoria RAM DDR4 16GB 3200MHz para rendimiento alto', 80000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Kingston'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Memorias RAM'), 10),
+    ('ASUS TUF Gaming B550', 'Placa madre ASUS TUF B550 compatible con procesadores AMD Ryzen', 300000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='ASUS'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Motherboards'), 10),
+    ('Corsair RM750x', 'Fuente de poder modular 750W 80 PLUS Gold, silenciosa y eficiente', 250000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Corsair'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Fuentes'), 10),
+    ('NZXT H510', 'Gabinete ATX NZXT H510 con excelente flujo de aire y diseño minimalista', 150000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='NZXT'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Gabinetes'), 10),
+    ('Samsung 970 EVO Plus 1TB SSD', 'Unidad de estado sólido NVMe 1TB, alto rendimiento y durabilidad', 120000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Samsung'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Almacenamiento'), 10),
+    ('Mouse Logitech MX Master 3', 'Mouse inalámbrico ergonómico, ideal para productividad y diseño', 85000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Logitech'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Perifericos'), 10),
+    ('Corsair K70 Keyboard', 'Teclado mecánico Corsair K70, retroiluminado y con switches Cherry MX', 120000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Corsair'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Perifericos'), 10),
+    ('PlayStation 5', 'Consola Sony PS5 con juegos exclusivos y soporte 4K', 20000000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Sony'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Consolas'), 10),
+    ('Xbox Series X', 'Consola Microsoft Xbox Series X con juegos en 4K y gran rendimiento', 18000000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Microsoft'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Consolas'), 10),
+    ('Nintendo Switch', 'Consola Nintendo Switch híbrida, portátil y de sobremesa', 15000000.00, (SELECT id_marca FROM marcas WHERE nombre_marca='Nintendo'), (SELECT id_categoria FROM categorias WHERE nombre_categoria='Consolas'), 10);
 
 -- Inserción de datos en la tabla clientes	  
 INSERT IGNORE INTO clientes (nombre_cliente, dni, email, telefono) VALUES
 	('Camila Fernandez', '440005566', 'camila@mail.com', '123456789'),
 	('Juan Perez', '876543211', 'juan@mail.com', '987654321'),
-	('María Lopez', '112233442', 'maria@mail.com', '456789123');
+	('Maria Lopez', '112233442', 'maria@mail.com', '456789123');
+    
+INSERT IGNORE INTO clientes (nombre_cliente, dni, email, telefono) VALUES
+	('Mateo Perez', '440005567', 'mateo@mail.com', '123456722'),
+	('Barry', '876542211', 'barry@mail.com', '987654333');
 
 -- Inserción de datos en la tabla ventas
 INSERT IGNORE INTO ventas (id_cliente) VALUES 
-	((SELECT id_cliente FROM clientes WHERE nombre_cliente = 'Camila Fernández')),
+	((SELECT id_cliente FROM clientes WHERE nombre_cliente = 'Camila Fernandez')),
     ((SELECT id_cliente FROM clientes WHERE nombre_cliente = 'Juan Perez')),
-    ((SELECT id_cliente FROM clientes WHERE nombre_cliente = 'María Lopez'));
-
--- Inserción de datos en la tabla detalle_ventas_productos
-INSERT IGNORE INTO detalle_ventas_productos (id_venta, id_producto, cantidad_producto, precio_unitario)
-	SELECT
-		v.id_venta,
-		p.id_producto,
-		2,
-		p.precio
-	FROM ventas v
-	JOIN clientes c ON v.id_cliente = c.id_cliente
-	JOIN productos p ON p.nombre_producto = 'GeForce RTX 3060'
-	WHERE c.nombre_cliente = 'Camila Fernández'
-	ORDER BY v.id_venta DESC
-	LIMIT 1;
-
--- Inserción de datos en la tabla detalle_ventas_consolas
-INSERT IGNORE INTO detalle_ventas_consolas (id_venta, id_consola, cantidad_consola, precio_unitario)
-	SELECT
-		v.id_venta,
-		co.id_consola,
-		1,
-		co.precio_consola
-	FROM ventas v
-	JOIN clientes c ON v.id_cliente = c.id_cliente
-	JOIN consolas co ON co.nombre_consola = 'Nintendo Switch' 
-	WHERE c.nombre_cliente = 'Juan Perez'
-	ORDER BY v.id_venta DESC
-	LIMIT 1;
-
--- Inserción de datos en la tabla detalle_ventas_perifericos
-INSERT IGNORE INTO detalle_ventas_perifericos (id_venta, id_periferico, cantidad_periferico, precio_unitario)
-	SELECT
-		v.id_venta,
-		pe.id_periferico,
-		1,
-		pe.precio_periferico
-	FROM ventas v
-	JOIN clientes c ON v.id_cliente = c.id_cliente
-	JOIN perifericos pe ON pe.nombre_periferico = 'Logitech MX Master 3' 
-	WHERE c.nombre_cliente = 'María Lopez'
-	ORDER BY v.id_venta DESC
-	LIMIT 1;
+    ((SELECT id_cliente FROM clientes WHERE nombre_cliente = 'Maria Lopez')),
+    ((SELECT id_cliente FROM clientes WHERE nombre_cliente = 'Mateo Perez')),
+    ((SELECT id_cliente FROM clientes WHERE nombre_cliente = 'Barry'))
+    ;
 
 
 
 
---  Consulta Detalles de productos todos juntos
--- detalles producto
-CREATE VIEW view_ventas_completas AS
-SELECT
-    c.nombre_cliente,
-    v.fecha_venta,
-    p.nombre_producto AS producto,
-    dvp.cantidad_producto AS cantidad,
-    dvp.precio_unitario,
-    (dvp.cantidad_producto * dvp.precio_unitario) AS total
-FROM detalle_ventas_productos dvp
-JOIN ventas v ON dvp.id_venta = v.id_venta
+-- Inserción de datos en la tabla detalle_ventas
+
+-- ==============================================================================================================================
+-- Modificación: Se reemplazó INSERT ... SELECT por INSERT con variables
+-- para que el trigger de stock funcione correctamente.
+-- Paso 1: obtener id_producto y precio
+-- Paso 2: obtener id_venta del cliente
+-- Paso 3: insertar en detalle_ventas usando estas variables
+-- Esto evita el error de MySQL al actualizar la misma tabla que se lee,
+-- y permite que el stock se descuente automáticamente.
+-- ==============================================================================================================================
+
+-- ==========================================
+-- 1. Venta de GeForce RTX 3060 para Camila Fernandez
+-- ==========================================
+-- Obtener id_producto y precio
+SELECT id_producto, precio INTO @id_prod, @precio_prod
+FROM productos
+WHERE nombre_producto = 'GeForce RTX 3060';
+
+-- Obtener id_venta del cliente
+SELECT id_venta INTO @id_venta
+FROM ventas v
 JOIN clientes c ON v.id_cliente = c.id_cliente
-JOIN productos p ON dvp.id_producto = p.id_producto
+WHERE c.nombre_cliente = 'Camila Fernandez'
+ORDER BY v.id_venta DESC
+LIMIT 1;
 
-UNION ALL
--- Consulta Detalles de consolas compradas
-SELECT
-    c.nombre_cliente,
-    v.fecha_venta,
-    co.nombre_consola AS producto,
-    dvc.cantidad_consola AS cantidad,
-    dvc.precio_unitario,
-    (dvc.cantidad_consola * dvc.precio_unitario) AS total
-FROM detalle_ventas_consolas dvc
-JOIN ventas v ON dvc.id_venta = v.id_venta
+-- Insertar en detalle_ventas
+INSERT INTO detalle_ventas (id_venta, id_producto, cantidad, precio_unitario)
+VALUES (@id_venta, @id_prod, 1, @precio_prod);
+
+
+-- ==========================================
+-- 2. Venta de Nintendo Switch para Juan Perez
+-- ==========================================
+-- Obtener id_producto y precio
+SELECT id_producto, precio INTO @id_prod, @precio_prod
+FROM productos
+WHERE nombre_producto = 'Nintendo Switch';
+
+-- Obtener id_venta del cliente
+SELECT id_venta INTO @id_venta
+FROM ventas v
 JOIN clientes c ON v.id_cliente = c.id_cliente
-JOIN consolas co ON dvc.id_consola = co.id_consola
+WHERE c.nombre_cliente = 'Juan Perez'
+ORDER BY v.id_venta DESC
+LIMIT 1;
 
-UNION ALL
--- Consulta Detalles de periféricos comprados
-SELECT
-    c.nombre_cliente,
-    v.fecha_venta,
-    pe.nombre_periferico AS producto,
-    dvp2.cantidad_periferico AS cantidad,
-    dvp2.precio_unitario,
-    (dvp2.cantidad_periferico * dvp2.precio_unitario) AS total
-FROM detalle_ventas_perifericos dvp2
-JOIN ventas v ON dvp2.id_venta = v.id_venta
+-- Insertar en detalle_ventas
+INSERT INTO detalle_ventas (id_venta, id_producto, cantidad, precio_unitario)
+VALUES (@id_venta, @id_prod, 1, @precio_prod);
+
+
+-- ==========================================
+-- 3. Venta de Mouse Logitech MX Master 3 para Maria Lopez
+-- ==========================================
+-- Obtener id_producto y precio
+SELECT id_producto, precio INTO @id_prod, @precio_prod
+FROM productos
+WHERE nombre_producto = 'Mouse Logitech MX Master 3';
+
+-- Obtener id_venta del cliente
+SELECT id_venta INTO @id_venta
+FROM ventas v
 JOIN clientes c ON v.id_cliente = c.id_cliente
-JOIN perifericos pe ON dvp2.id_periferico = pe.id_periferico
+WHERE c.nombre_cliente = 'Maria Lopez'
+ORDER BY v.id_venta DESC
+LIMIT 1;
 
-ORDER BY nombre_cliente, fecha_venta, producto;
-
-
---
-
-SELECT * FROM view_ventas_completas;
-
--- consulta de todos los porductos y detalles
-SELECT 
-    p.nombre_producto AS producto,
-    p.precio,
-    c.nombre_categoria AS categoria,
-    m.nombre_marca AS marca
-FROM productos p
-JOIN categorias c ON p.id_categoria = c.id_categoria
-JOIN marcas m ON p.id_marca = m.id_marca
-ORDER BY c.nombre_categoria, p.nombre_producto;
+-- Insertar en detalle_ventas
+INSERT INTO detalle_ventas (id_venta, id_producto, cantidad, precio_unitario)
+VALUES (@id_venta, @id_prod, 2, @precio_prod);
 
 
+-- ==========================================
+-- 4. Venta de Mouse Logitech MX Master 3 para Barry
+-- ==========================================
+-- Paso 1: obtener id_producto y precio
+SELECT id_producto, precio INTO @id_prod, @precio_prod
+FROM productos
+WHERE nombre_producto = 'Mouse Logitech MX Master 3';
+
+-- Paso 2: obtener id_venta del cliente
+SELECT id_venta INTO @id_venta
+FROM ventas v
+JOIN clientes c ON v.id_cliente = c.id_cliente
+WHERE c.nombre_cliente = 'Barry'
+ORDER BY v.id_venta DESC
+LIMIT 1;
+
+-- Paso 3: insertar en detalle_ventas
+INSERT INTO detalle_ventas (id_venta, id_producto, cantidad, precio_unitario)
+VALUES (@id_venta, @id_prod, 2, @precio_prod);
 
 
+-- ==========================================
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+-- Consulta de detalles ventas
+SELECT
+    v.id_venta,
+    c.nombre_cliente,
+    p.nombre_producto,
+    dv.cantidad,
+    dv.precio_unitario,
+    dv.cantidad * dv.precio_unitario AS total
+FROM detalle_ventas dv
+JOIN ventas v ON dv.id_venta = v.id_venta
+JOIN clientes c ON v.id_cliente = c.id_cliente
+JOIN productos p ON dv.id_producto = p.id_producto
+ORDER BY v.id_venta;
 
 
