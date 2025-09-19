@@ -150,8 +150,45 @@ DELETE FROM productos WHERE id_producto = 9;
 SELECT * FROM productos_eliminados;
 
 
+-- --------------------------------------------------------------
+
+-- TABLA DE AUDITORÍA DE CLIENTES
+-- almacenar un historial de cada cliente nuevo 
+-- ======================================================
+CREATE TABLE IF NOT EXISTS auditoria_clientes (
+    id_auditoria INT AUTO_INCREMENT PRIMARY KEY, 
+    id_cliente INT,                              
+    nombre_cliente VARCHAR(100),                 
+    dni VARCHAR(10),                      
+    email VARCHAR(100),                    
+    telefono VARCHAR(20),                        
+    fecha_registro DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- TRIGGER: tr_auditoria_clientes
+-- cada vez que se agrega un cliente nuevo
+-- se inserta un registro en la tabla "auditoria_clientes"
+DELIMITER //
+
+CREATE TRIGGER tr_auditoria_clientes
+AFTER INSERT ON clientes
+FOR EACH ROW
+BEGIN
+   
+    INSERT INTO auditoria_clientes (id_cliente, nombre_cliente, dni, email, telefono)
+    VALUES (NEW.id_cliente, NEW.nombre_cliente, NEW.dni, NEW.email, NEW.telefono);
+END;
+//
+
+DELIMITER ;
 
 
+-- PRUEBA DEL TRIGGER
 
+-- Insertar un cliente de prueba
+INSERT INTO clientes (nombre_cliente, dni, email, telefono)
+VALUES ('Agustina', '123456010', 'agus@mail.com', '34556456');
 
+-- Consultar tabla de auditoría para verificar que el trigger funcionó
+SELECT * FROM auditoria_clientes;
 

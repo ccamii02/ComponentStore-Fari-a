@@ -61,6 +61,7 @@ BEGIN
 END //
 DELIMITER ;
 
+
 -- Consulta de prueba
 SELECT fn_ventas_producto(6) AS total_vendido_productos;
 

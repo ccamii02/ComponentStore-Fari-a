@@ -175,4 +175,3 @@ JOIN clientes c ON v.id_cliente = c.id_cliente
 JOIN productos p ON dv.id_producto = p.id_producto
 ORDER BY v.id_venta;
 
-

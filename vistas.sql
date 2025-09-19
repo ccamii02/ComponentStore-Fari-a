@@ -95,3 +95,4 @@ ORDER BY total_ventas DESC;
 
 SELECT * FROM vista_ventas_por_categoria;
 
+

@@ -44,9 +44,3 @@ DELIMITER ;
 
 CALL sp_productos_bajo_stock(6);
 
-
-
-
-
-
-
